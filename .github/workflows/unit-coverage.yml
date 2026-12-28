@@ -1,0 +1,27 @@
+name: Unit Test Coverage
+
+on:
+  push:
+    branches:
+      - m5
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: xdebug
+          tools: phpunit:10.5.67
+
+      - name: Run unit tests with coverage
+        run: phpunit --coverage-filter backend/rest/services --coverage-text backend/tests/unit
